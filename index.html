@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="light-content" />
+  <title>Happy Valentine’s Day 💗</title>
+
+  <!-- Fonts (optional but cute) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #ffe4ee;          /* light pink background */
+      --card: #ffffff;
+      --text: #3a2b2f;
+      --muted: #6b4b54;
+      --accent: #ff4d87;      /* hot pink accent */
+      --accent2: #ff8fb3;     /* softer pink */
+      --shadow: 0 18px 40px rgba(255, 77, 135, 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    body{
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color: var(--text);
+      background: radial-gradient(1200px 800px at 10% 10%, #fff 0%, var(--bg) 45%, #ffd6e6 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      /* iPhone 16 Pro Max optimizations */
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .wrap{
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+      position: relative;
+      /* iPhone 16 Pro Max specific adjustments */
+      max-width: 430px; /* Optimal for iPhone 16 Pro Max width */
+    }
+
+    /* floating hearts */
+    .heart {
+      position: absolute;
+      width: 14px; height: 14px;
+      background: var(--accent2);
+      transform: rotate(45deg);
+      opacity: 0.35;
+      border-radius: 4px;
+      animation: floatUp 10s linear infinite;
+      filter: blur(0.1px);
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width: 14px; height: 14px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before{ left:-7px; top:0; }
+    .heart::after{ top:-7px; left:0; }
+    @keyframes floatUp{
+      from { transform: translateY(40px) rotate(45deg); }
+      to   { transform: translateY(-980px) rotate(45deg); }
+    }
+
+    header{
+      background: rgba(255,255,255,0.65);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.8);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+    h1{
+      font-family: Pacifico, cursive;
+      font-size: clamp(28px, 8vw, 42px);
+      margin: 0 0 8px;
+      color: #ff2f79;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+    .sub{
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.5;
+      max-width: 60ch;
+    }
+
+    .grid{
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .card{
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 20px;
+      border: 1px solid rgba(255, 77, 135, 0.12);
+    }
+
+    .title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .title h2{
+      margin: 0;
+      font-size: 20px;
+      letter-spacing: 0.2px;
+    }
+    .badge{
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255, 77, 135, 0.12);
+      color: #b32655;
+      font-weight: 600;
+      border: 1px solid rgba(255, 77, 135, 0.18);
+      white-space: nowrap;
+    }
+
+    /* Remove desktop-specific grid rules for mobile-first approach */
+    .pillGrid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .pill{
+      padding: 16px 16px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #fff, #fff6fa);
+      border: 1px solid rgba(255, 77, 135, 0.14);
+      font-size: 16px;
+      line-height: 1.4;
+    }
+    .pill b{ color:#ff2f79; }
+
+    .timeline{
+      display:grid;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .event{
+      display:flex;
+      gap: 14px;
+      align-items:flex-start;
+      padding: 16px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 77, 135, 0.12);
+      background: #fff;
+    }
+    .dot{
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      margin-top: 6px;
+      box-shadow: 0 0 0 6px rgba(255, 77, 135, 0.12);
+      flex-shrink: 0;
+    }
+    .event p{
+      margin:0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+      word-break: break-word;
+    }
+    .event p b{ color: var(--text); }
+
+    .btnRow{
+      display:flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    button{
+      appearance:none;
+      border: none;
+      cursor:pointer;
+      padding: 16px 20px;
+      border-radius: 20px;
+      font-weight: 800;
+      font-size: 16px;
+      color: white;
+      background: linear-gradient(135deg, var(--accent), #ff7aa8);
+      box-shadow: 0 10px 24px rgba(255, 77, 135, 0.24);
+      transition: transform .08s ease;
+      width: 100%;
+      margin-bottom: 8px;
+      /* Touch-friendly sizing for iPhone */
+      min-height: 48px;
+    }
+    button:active{ transform: translateY(1px); }
+    .ghost{
+      background: rgba(255,255,255,0.75);
+      color: #b32655;
+      border: 1px solid rgba(255, 77, 135, 0.22);
+      box-shadow: none;
+      font-weight: 800;
+    }
+
+    .reveal{
+      margin-top: 16px;
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 77, 135, 0.18);
+      background: #fff6fa;
+      display:none;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    .reveal.show{ display:block; }
+
+    .valentineMsg{
+      margin-top: 12px;
+      padding: 16px;
+      border-radius: 18px;
+      background: #fff6fa;
+      border: 1px solid rgba(255, 77, 135, 0.18);
+      text-align: center;
+      font-size: 16px;
+      line-height: 1.5;
+      color: #b32655;
+      font-weight: 700;
+      display: none;
+    }
+    .valentineMsg.show{ display:block; }
+
+    /* ADDED: choices shown after clicking valentine button */
+    .valentineChoices{
+      display:none;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .valentineChoices.show{
+      display:flex;
+      flex-direction: column;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap" id="wrap">
+    <!-- floating hearts (created by JS too, but a couple here is fine) -->
+    <div class="heart" style="left:6%; top:92%; animation-delay:0s;"></div>
+    <div class="heart" style="left:82%; top:88%; animation-delay:2s;"></div>
+
+    <header>
+      <h1>Happy Valentine’s Day, <span id="herName">Maya</span> 💗</h1>
+      <p class="sub">
+        I made this little page because you deserve cute things, and because I’m obsessed with you (not in a Joe from "You" way).
+      </p>
+    </header>
+
+    <section class="grid">
+      <div class="card half">
+        <div class="title">
+          <h2>Reasons I’m lucky</h2>
+          <span class="badge">Anisha-ness</span>
+        </div>
+
+        <div class="pillGrid">
+          <div class="pill">
+            <b>Malai khana maan chaina</b> - she's really hurt!
+          </div>
+          <div class="pill">
+              <b>Vok chaina</b> - She's really mad!
+          </div>
+          <div class="pill">
+            Mausam hey suhana,<br/>
+            Thopda nika hey bahana,<br/>
+            Kapada dhuney key hey bahana
+          </div>
+          <div class="pill"><b>A</b> for Apple.<br/> <b>B</b> for bada apple.<br/> <b>C</b> for chota apple.<br/> <b>D</b> for double apple.</div>
+          <div class="pill">Tumhey hindi bolna ata hey?<br/>Mujhe toh thoda nahi, baafre baafre ata hey</div>
+          <div class="pill">Looking at everything with utmost <b>positivity</b> and childlike <b>wonder!</b></div>
+        </div>
+      </div>
+
+      <!-- REPLACED: mini timeline -> poems -->
+      <div class="card half">
+        <div class="title">
+          <h2>Little Poems About You</h2>
+          <span class="badge">written with love</span>
+        </div>
+
+        <div class="timeline">
+          <div class="event">
+            <span class="dot"></span>
+            <p>
+              <b>Gas Bomb 💨</b><br/>
+              In the aisles of Nepali dokan she'll roam,<br/>
+              With her piro chatpatte she's in her zone, Her<br/>
+              farts could clear a room, it's true,<br/>
+              But she'll laugh it off without a clue<br/><br/>
+
+              With each passing gas, she'll grin,<br/>
+              Her secret weapon, her silent sin,<br/>
+              But amidst the chaos, she's never mean,<br/>
+              dropping gas bombs totally unseen
+            </p>
+          </div>
+
+          <div class="event">
+            <span class="dot"></span>
+            <p>
+              <b>Cha Cha Cha 💃</b><br/>
+              If you spot her at home, watching Hometown<br/>
+              Cha Cha Cha,<br/>
+              With a plate full of chattpatte in her personal<br/>
+              spa,<br/>
+              Just know she's in her happiest place,<br/>
+              Laughing at the screen, with snacks keeping<br/>
+              pace<br/><br/>
+
+              She treats Bahadur like he's her own kin,<br/>
+              Always by her side, with a cheeky grin,<br/>
+              She'll spoil him silly, like a loving mother,<br/>
+              No one messes with him don't even bother<br/><br/>
+
+              Her life is a cozy blend of K-drama delight,<br/>
+              With spicy Korean noodles always in sight,<br/>
+              She adores her favorite show and Bahadur,<br/>
+              Because both fill her life with a love so pure
+            </p>
+          </div>
+
+          <div class="event">
+            <span class="dot"></span>
+            <p>
+              <b>Warmth Between Bites 🍜</b><br/>
+              You carry warmth in quiet ways,<br/>
+              in shared bowls and late nights,<br/>
+              in the comfort of sitting close<br/>
+              while the world slows down<br/>
+              between bites<br/><br/>
+
+              Korean noodles, midnight cravings,<br/>
+              hands brushing over the table,<br/>
+              your laughter louder than the sizzle,<br/>
+              your presence softer than the steam<br/><br/>
+
+              If love has a flavor,<br/>
+              it's heat and comfort together,<br/>
+              and I'd choose this fire,<br/>
+              this you,<br/>
+              every time
+            </p>
+          </div>
+        </div>
+
+        <!-- ONLY 3 BUTTONS -->
+        <div class="btnRow">
+          <button id="songBtn">Our song 🎵</button>
+          <button class="ghost" id="confettiBtn">More hearts 💞</button>
+          <button id="valentineBtn">Will you be my Valentine? 💌</button>
+        </div>
+
+        <!-- ADDED: two options shown after clicking valentineBtn -->
+        <div class="valentineChoices" id="valentineChoices">
+          <button id="yesBtn">Yes</button>
+          <button id="yesssBtn">Yesss</button>
+        </div>
+
+        <div class="valentineMsg" id="valentineMsg">
+          Yayyy 💗 I was really hoping you’d say yes.
+        </div>
+
+        <div class="reveal" id="reveal">
+          <!-- Hearts will be generated here automatically -->
+        </div>
+      </div>
+
+      <!-- PHOTOS SECTION REMOVED -->
+    </section>
+  </div>
+
+  <script>
+    // Personalize quickly
+    // document.getElementById("herName").textContent = "Anisha";
+
+    // Add more floating hearts
+    const wrap = document.getElementById("wrap");
+    
+    function createHearts(count = 18) {
+      for (let i = 0; i < count; i++) {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.style.left = Math.random() * 100 + "%";
+        h.style.top = (80 + Math.random() * 25) + "%";
+        h.style.animationDelay = (Math.random() * 3) + "s";
+        h.style.opacity = (0.18 + Math.random() * 0.35).toFixed(2);
+        h.style.transform = "rotate(45deg) scale(" + (0.7 + Math.random()*1.4).toFixed(2) + ")";
+        wrap.appendChild(h);
+        setTimeout(() => h.remove(), 12000);
+      }
+    }
+    
+    document.getElementById("confettiBtn").addEventListener("click", () => {
+      createHearts(18);
+    });
+
+    // Our song button (replace the URL below)
+    document.getElementById("songBtn").addEventListener("click", () => {
+      const songUrl = "https://music.apple.com/us/song/basanta/1603892923";
+      window.open(songUrl, "_blank");
+    });
+
+    // Valentine button -> show two options
+    const valentineBtn = document.getElementById("valentineBtn");
+    const valentineChoices = document.getElementById("valentineChoices");
+    const valentineMsg = document.getElementById("valentineMsg");
+    const reveal = document.getElementById("reveal");
+
+    valentineBtn.addEventListener("click", () => {
+      valentineChoices.classList.add("show");
+    });
+
+    document.getElementById("yesBtn").addEventListener("click", () => {
+      valentineMsg.classList.add("show");
+      reveal.classList.add("show");
+      
+      // Trigger multiple heart bursts
+      createHearts(25);
+      setTimeout(() => createHearts(20), 500);
+      setTimeout(() => createHearts(15), 1000);
+      setTimeout(() => createHearts(18), 1500);
+    });
+
+    document.getElementById("yesssBtn").addEventListener("click", () => {
+      valentineMsg.classList.add("show");
+      reveal.classList.add("show");
+      
+      // Trigger multiple heart bursts
+      createHearts(25);
+      setTimeout(() => createHearts(20), 500);
+      setTimeout(() => createHearts(15), 1000);
+      setTimeout(() => createHearts(18), 1500);
+    });
+  </script>
+</body>
+</html>
